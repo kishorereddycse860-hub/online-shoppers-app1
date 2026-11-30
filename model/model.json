@@ -1,0 +1,361 @@
+{
+  "columns": [
+    "Administrative",
+    "Administrative_Duration",
+    "Informational",
+    "Informational_Duration",
+    "ProductRelated",
+    "ProductRelated_Duration",
+    "BounceRates",
+    "ExitRates",
+    "PageValues",
+    "SpecialDay",
+    "OperatingSystems",
+    "Browser",
+    "Region",
+    "TrafficType",
+    "Weekend",
+    "Month_Dec",
+    "Month_Feb",
+    "Month_Jul",
+    "Month_June",
+    "Month_Mar",
+    "Month_May",
+    "Month_Nov",
+    "Month_Oct",
+    "Month_Sep",
+    "VisitorType_Other",
+    "VisitorType_Returning_Visitor"
+  ],
+  "mean": [
+    2.3176196269261964,
+    81.24105935687328,
+    0.5046634225466342,
+    34.59025166334043,
+    31.452757502027573,
+    1186.5460097801076,
+    0.02239557880585969,
+    0.043313278397911596,
+    5.944561786484692,
+    0.06269261962692621,
+    2.1275344687753446,
+    2.366788321167883,
+    3.1527777777777777,
+    4.071167883211679,
+    0.23175182481751824,
+    0.14101784266017842,
+    0.014801297648012976,
+    0.034874290348742905,
+    0.023114355231143552,
+    0.1559205190592052,
+    0.27402676399026765,
+    0.23925385239253852,
+    0.045012165450121655,
+    0.0373073803730738,
+    0.007502027575020276,
+    0.855940794809408
+  ],
+  "scale": [
+    3.3189760405140176,
+    179.601315985729,
+    1.2751041766260809,
+    141.42180300304278,
+    43.61322901869965,
+    1909.1555094245068,
+    0.048806500248119965,
+    0.04889897148692576,
+    18.561228028421656,
+    0.20126094899079874,
+    0.918051466621031,
+    1.7327226094569952,
+    2.395817097985589,
+    4.0150270268273704,
+    0.4219513200729067,
+    0.348039955625281,
+    0.12075685999539695,
+    0.18346136983412747,
+    0.1502667022776239,
+    0.3627799757366898,
+    0.4460225292597783,
+    0.426627995457246,
+    0.20733082359266444,
+    0.1895139565909925,
+    0.0862887429348922,
+    0.3511497552191186
+  ],
+  "coef": [
+    0.0671640368144937,
+    0.018957346656075708,
+    0.11133831608114311,
+    -0.03644446331584557,
+    0.09885227811895082,
+    0.11968328950774845,
+    -0.2071407558798538,
+    -0.6501748529300813,
+    2.3013424558030744,
+    -0.04034635751601674,
+    -0.06079558595820159,
+    0.04512088837001455,
+    -0.042013828836201424,
+    0.031733413595482526,
+    0.05531267546705128,
+    -0.18679421670613724,
+    -0.23468031021144653,
+    -0.0004155839201938498,
+    -0.049196485728855446,
+    -0.28079343382015987,
+    -0.41409868120290855,
+    0.20494026715578048,
+    -0.016596647727612542,
+    0.045981206665624996,
+    -0.02772842146542459,
+    -0.07857614766724046
+  ],
+  "intercept": -0.6974154850797454,
+  "threshold": 0.5,
+  "metrics": {
+    "accuracy": 0.8499594484995945,
+    "roc_auc": 0.8962438825858448,
+    "precision_buy": 0.5107142857142857,
+    "recall_buy": 0.7486910994764397,
+    "f1_buy": 0.6072186836518046,
+    "confusion_matrix": [
+      [
+        1810,
+        274
+      ],
+      [
+        96,
+        286
+      ]
+    ],
+    "total_records": 12330
+  },
+  "feature_ranges": {
+    "Administrative": {
+      "min": 0.0,
+      "max": 27.0,
+      "mean": 2.3151662611516626
+    },
+    "Administrative_Duration": {
+      "min": 0.0,
+      "max": 3398.75,
+      "mean": 80.81861053933592
+    },
+    "Informational": {
+      "min": 0.0,
+      "max": 24.0,
+      "mean": 0.5035685320356853
+    },
+    "Informational_Duration": {
+      "min": 0.0,
+      "max": 2549.375,
+      "mean": 34.47239792772304
+    },
+    "ProductRelated": {
+      "min": 0.0,
+      "max": 705.0,
+      "mean": 31.731467964314678
+    },
+    "ProductRelated_Duration": {
+      "min": 0.0,
+      "max": 63973.52223,
+      "mean": 1194.7462199688268
+    },
+    "BounceRates": {
+      "min": 0.0,
+      "max": 0.2,
+      "mean": 0.02219138047072182
+    },
+    "ExitRates": {
+      "min": 0.0,
+      "max": 0.2,
+      "mean": 0.04307279776650446
+    },
+    "PageValues": {
+      "min": 0.0,
+      "max": 361.7637419,
+      "mean": 5.889257862693593
+    },
+    "SpecialDay": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.061427412814274114
+    },
+    "OperatingSystems": {
+      "min": 1.0,
+      "max": 8.0,
+      "mean": 2.124006488240065
+    },
+    "Browser": {
+      "min": 1.0,
+      "max": 13.0,
+      "mean": 2.357096512570965
+    },
+    "Region": {
+      "min": 1.0,
+      "max": 9.0,
+      "mean": 3.1473641524736413
+    },
+    "TrafficType": {
+      "min": 1.0,
+      "max": 20.0,
+      "mean": 4.069586374695864
+    },
+    "Weekend": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.23260340632603407
+    },
+    "Month_Dec": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.14006488240064882
+    },
+    "Month_Feb": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.01492295214922952
+    },
+    "Month_Jul": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.035036496350364967
+    },
+    "Month_June": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.02335766423357664
+    },
+    "Month_Mar": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.15466342254663423
+    },
+    "Month_May": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.27283049472830495
+    },
+    "Month_Nov": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.24314679643146797
+    },
+    "Month_Oct": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.04452554744525548
+    },
+    "Month_Sep": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.036334144363341446
+    },
+    "VisitorType_Other": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.006893755068937551
+    },
+    "VisitorType_Returning_Visitor": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.8557177615571776
+    }
+  },
+  "presets": [
+    {
+      "name": "Customer A - Likely Buyer",
+      "values": {
+        "Administrative": 0.0,
+        "Administrative_Duration": 0.0,
+        "Informational": 0.0,
+        "Informational_Duration": 0.0,
+        "ProductRelated": 44.0,
+        "ProductRelated_Duration": 784.8833,
+        "BounceRates": 0.0,
+        "ExitRates": 0.0048,
+        "PageValues": 360.9534,
+        "SpecialDay": 0.0,
+        "OperatingSystems": 8.0,
+        "Browser": 13.0,
+        "Region": 9.0,
+        "TrafficType": 20.0,
+        "Weekend": 0.0,
+        "Month_Dec": 1.0,
+        "Month_Feb": 0.0,
+        "Month_Jul": 0.0,
+        "Month_June": 0.0,
+        "Month_Mar": 0.0,
+        "Month_May": 0.0,
+        "Month_Nov": 0.0,
+        "Month_Oct": 0.0,
+        "Month_Sep": 0.0,
+        "VisitorType_Other": 1.0,
+        "VisitorType_Returning_Visitor": 0.0
+      }
+    },
+    {
+      "name": "Customer B - Unlikely Buyer",
+      "values": {
+        "Administrative": 0.0,
+        "Administrative_Duration": 0.0,
+        "Informational": 0.0,
+        "Informational_Duration": 0.0,
+        "ProductRelated": 1.0,
+        "ProductRelated_Duration": 0.0,
+        "BounceRates": 0.2,
+        "ExitRates": 0.2,
+        "PageValues": 0.0,
+        "SpecialDay": 0.4,
+        "OperatingSystems": 2.0,
+        "Browser": 2.0,
+        "Region": 3.0,
+        "TrafficType": 4.0,
+        "Weekend": 0.0,
+        "Month_Dec": 0.0,
+        "Month_Feb": 1.0,
+        "Month_Jul": 0.0,
+        "Month_June": 0.0,
+        "Month_Mar": 0.0,
+        "Month_May": 0.0,
+        "Month_Nov": 0.0,
+        "Month_Oct": 0.0,
+        "Month_Sep": 0.0,
+        "VisitorType_Other": 0.0,
+        "VisitorType_Returning_Visitor": 1.0
+      }
+    },
+    {
+      "name": "Customer C - Borderline",
+      "values": {
+        "Administrative": 0.0,
+        "Administrative_Duration": 0.0,
+        "Informational": 0.0,
+        "Informational_Duration": 0.0,
+        "ProductRelated": 23.0,
+        "ProductRelated_Duration": 1919.55,
+        "BounceRates": 0.0087,
+        "ExitRates": 0.0319,
+        "PageValues": 4.2803,
+        "SpecialDay": 0.0,
+        "OperatingSystems": 2.0,
+        "Browser": 2.0,
+        "Region": 4.0,
+        "TrafficType": 1.0,
+        "Weekend": 0.0,
+        "Month_Dec": 0.0,
+        "Month_Feb": 0.0,
+        "Month_Jul": 0.0,
+        "Month_June": 0.0,
+        "Month_Mar": 0.0,
+        "Month_May": 0.0,
+        "Month_Nov": 1.0,
+        "Month_Oct": 0.0,
+        "Month_Sep": 0.0,
+        "VisitorType_Other": 0.0,
+        "VisitorType_Returning_Visitor": 1.0
+      }
+    }
+  ]
+}
