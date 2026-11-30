@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ShopSense - Online Shoppers Purchase Intention Prediction</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body data-page="home">
+<div id="site-header"></div>
+
+<section class="hero"><div class="container hero-grid">
+  <div>
+    <p style="color:#ffb78a;font-weight:700">MACHINE LEARNING PROJECT</p>
+    <h1>Predicting Online Shoppers' Purchase Intention</h1>
+    <p>Will a visitor buy or just browse? ShopSense is a real-style online store that uses a Logistic Regression model to predict whether a shopping session ends in a purchase.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="products.html">Shop Now</a></div>
+  </div>
+  <div class="hero-art">🛍️</div>
+</div></section>
+
+<section class="section"><div class="container">
+  <h2 class="section-title">Problem Statement</h2>
+  <div class="info-grid">
+    <div class="card"><h3>The problem</h3><p class="muted">Most visitors of an online store leave without buying anything. Store owners cannot tell in time which visitors are likely to buy and which are not.</p></div>
+    <div class="card"><h3>The goal</h3><p class="muted">Use a visitor's session details (pages viewed, time spent, bounce rate, exit rate, page value, month, visitor type) to predict whether the session will end in a purchase.</p></div>
+    <div class="card"><h3>The approach</h3><p class="muted">A Logistic Regression model trained on 12,330 real shopping sessions (UCI Online Shoppers Purchasing Intention dataset), running directly in your browser.</p></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <h2 class="section-title">Categories</h2>
+  <div class="category-bar" id="homeCats"></div>
+</div></section>
+
+<section class="section"><div class="container">
+  <h2 class="section-title">Top Rated Products</h2>
+  <div class="card-grid" id="featured"></div>
+</div></section>
+
+<section class="section"><div class="container">
+  <h2 class="section-title">Your Cart</h2>
+  <div id="homeCart"></div>
+</div></section>
+
+<section class="section"><div class="container">
+  <h2 class="section-title">About the Developer</h2>
+  <div class="card">
+    <h3>Kishore Reddy Gayam</h3>
+    <p class="muted" style="margin-bottom:10px">Aspiring AI/ML Engineer and Data Analyst. I built this project to show how a machine learning model can be used inside a real shopping website.</p>
+    <ul class="contact-list">
+      <li>GitHub: <a href="https://github.com/kishorereddycse860-hub" target="_blank" rel="noopener">github.com/kishorereddycse860-hub</a></li>
+      <li>LinkedIn: <a href="https://www.linkedin.com/in/kishore-reddy-gayam-867254316" target="_blank" rel="noopener">linkedin.com/in/kishore-reddy-gayam-867254316</a></li>
+      <li>Email: <a href="mailto:kishorereddycse860@gmail.com">kishorereddycse860@gmail.com</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<div id="site-footer"></div>
+<script src="js/products-data.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/layout.js"></script>
+<script>
+document.getElementById("homeCats").innerHTML = CATEGORIES.map(c => '<a class="chip" href="products.html?cat=' + encodeURIComponent(c) + '">' + c + '</a>').join("");
+document.getElementById("featured").innerHTML = PRODUCTS.slice().sort((a, b) => b.rating - a.rating || b.reviews - a.reviews).slice(0, 8).map(productCardHTML).join("");
+function renderHomeCart() {
+  const items = cartItems(), box = document.getElementById("homeCart");
+  if (!items.length) { box.innerHTML = '<div class="card muted">Your cart is empty. <a href="products.html" style="color:#e5560a;font-weight:600">Start shopping</a></div>'; return; }
+  box.innerHTML = '<div class="mini-cart">' + items.map(x => '<div class="mini-item"><div class="mini-thumb" style="background:' + x.p.color + '">' + x.p.emoji + '</div><div><b>' + x.p.name + '</b><br><span class="muted">Qty ' + x.qty + ' &middot; ' + formatINR(x.p.price * x.qty) + '</span></div></div>').join("") +
+    '</div><p style="margin-top:12px"><a class="btn btn-primary" href="cart.html">Go to Cart (' + formatINR(subtotalOf(items)) + ')</a></p>';
+}
+renderHomeCart();
+document.addEventListener("click", e => { if (e.target.closest("[data-add]")) renderHomeCart(); });
+</script>
+</body></html>

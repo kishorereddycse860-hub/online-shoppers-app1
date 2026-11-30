@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - ShopSense</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div class="login-wrap"><div class="card login-card">
+  <div class="logo" style="color:#131a2a;font-size:28px;text-align:center">Shop<span>Sense</span></div>
+  <p class="muted" style="text-align:center;margin:6px 0 16px">Sign in to continue</p>
+  <div class="form-group"><label for="user">Username / Your name</label><input id="user" autocomplete="username" placeholder="Owner: owner | Customer: your name"></div>
+  <div class="form-group"><label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password"></div>
+  <p id="err" style="color:#d93a3a;font-size:14px;margin-bottom:8px" hidden></p>
+  <button class="btn btn-primary btn-block" id="loginBtn">Sign In</button>
+  <p class="muted" style="font-size:13px;margin-top:12px">Demo logins: <b>Owner</b> - owner / owner. <b>Customer</b> - any name with password <b>user@1</b>.</p>
+</div></div>
+<script src="js/store.js"></script>
+<script>
+const s = getSession();
+if (s) location.replace(s.role === "owner" ? "owner.html" : "index.html");
+function go() {
+  const dest = doLogin(document.getElementById("user").value, document.getElementById("pass").value);
+  const e = document.getElementById("err");
+  if (dest) location.href = dest; else { e.hidden = false; e.textContent = "Wrong login. Customers need a name and the password user@1."; }
+}
+document.getElementById("loginBtn").onclick = go;
+document.getElementById("pass").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+</script></body></html>

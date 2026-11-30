@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Your Cart - ShopSense</title><link rel="stylesheet" href="css/style.css"></head>
+<body data-page="cart">
+<div id="site-header"></div>
+<div class="container section"><h1 class="section-title">Your Cart</h1><div id="cartBox"></div></div>
+<div id="site-footer"></div>
+<script src="js/products-data.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/layout.js"></script>
+<script>
+function renderCart() {
+  const items = cartItems(), box = document.getElementById("cartBox");
+  if (!items.length) { box.innerHTML = '<div class="card empty-msg">Your cart is empty.<br><br><a class="btn btn-primary" href="products.html">Continue Shopping</a></div>'; return; }
+  const sub = subtotalOf(items), fee = deliveryFee(sub);
+  box.innerHTML = '<div class="two-col"><div class="card">' + items.map(x =>
+    '<div class="cart-item"><div class="cart-thumb" style="background:' + x.p.color + '">' + imgHTML(x.p) + '</div><div>' +
+    '<a href="product.html?id=' + x.p.id + '"><b>' + x.p.name + '</b></a><div class="muted">' + x.p.brand + '</div>' +
+    '<div style="margin-top:6px"><span class="qty-box"><button data-minus="' + x.p.id + '">-</button><span>' + x.qty + '</span><button data-plus="' + x.p.id + '">+</button></span></div>' +
+    '<button class="remove-btn" data-remove="' + x.p.id + '">Remove</button></div>' +
+    '<div class="price">' + formatINR(x.p.price * x.qty) + '</div></div>').join("") + '</div>' +
+    '<div class="card"><h3>Price Details</h3><div class="summary-row"><span>Items (' + cartCount() + ')</span><span>' + formatINR(sub) + '</span></div>' +
+    '<div class="summary-row"><span>Delivery</span><span>' + (fee ? formatINR(fee) : "FREE") + '</span></div>' +
+    '<div class="summary-row summary-total"><span>Total</span><span>' + formatINR(sub + fee) + '</span></div>' +
+    '<p class="muted" style="font-size:13px;margin:8px 0">Free delivery on orders of ₹499 and above.</p>' +
+    '<a class="btn btn-primary btn-block" href="payment.html?mode=cart">Proceed to Checkout</a>' +
+    '<button class="btn btn-outline btn-block" style="margin-top:8px" id="clearAll">Clear Cart</button></div></div>';
+  const c = document.getElementById("clearAll");
+  if (c) c.onclick = () => { clearCart(); renderCart(); };
+}
+document.getElementById("cartBox").addEventListener("click", e => {
+  const t = e.target, get = k => Number(t.dataset[k]);
+  const find = id => getCart().find(x => x.id === id);
+  if (t.dataset.plus) setQty(get("plus"), find(get("plus")).qty + 1);
+  else if (t.dataset.minus) setQty(get("minus"), find(get("minus")).qty - 1);
+  else if (t.dataset.remove) removeFromCart(get("remove"));
+  else return;
+  renderCart();
+});
+renderCart();
+</script></body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders - ShopSense</title><link rel="stylesheet" href="css/style.css"></head>
+<body data-page="orders">
+<div id="site-header"></div>
+<div class="container section"><h1 class="section-title">My Orders</h1><div id="ordersBox"></div></div>
+<div id="site-footer"></div>
+<script src="js/products-data.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/layout.js"></script>
+<script>
+let last = "";
+function render() {
+  const s = getSession(); if (!s) return;
+  const mine = getOrders().filter(o => vkey(o.customer) === vkey(s.name)).reverse();
+  const sig = JSON.stringify(mine); if (sig === last) return; last = sig;
+  const box = document.getElementById("ordersBox");
+  if (!mine.length) { box.innerHTML = '<div class="card empty-msg">You have not placed any orders yet.<br><br><a class="btn btn-primary" href="products.html">Start Shopping</a></div>'; return; }
+  box.innerHTML = mine.map(o => {
+    const idx = STEPS.indexOf(o.status);
+    const tl = o.status === "Rejected" ? '<p style="color:#a52a2a;font-weight:600">This order was rejected by the shop.</p>' :
+      '<div class="timeline">' + STEPS.map((st, i) => '<div class="tl-step ' + (i <= idx ? "done" : "") + '">' + (i === 0 ? "Order Placed" : st) + "</div>").join("") + "</div>";
+    return '<div class="card order-card"><div class="order-head"><div><b>Order ' + esc(o.id) + '</b><div class="muted" style="font-size:13px">Placed on ' + fmtDate(o.placed) + '</div></div><span class="badge b-' + o.status.replace(/\s/g, "") + '">' + (o.status === "Pending" ? "Waiting for shop to accept" : o.status) + "</span></div>" +
+      o.items.map(i => '<div class="summary-row"><span>' + esc(i.emoji) + " " + esc(i.name) + " x " + i.qty + "</span><span>" + formatINR(i.price * i.qty) + "</span></div>").join("") +
+      '<div class="summary-row summary-total"><span>Total (' + esc(o.payment) + ")</span><span>" + formatINR(o.total) + "</span></div>" + tl +
+      (o.expected && o.status !== "Rejected" ? '<p style="margin-top:8px"><b>Expected delivery:</b> ' + fmtDate(o.expected) + "</p>" : "") +
+      '<p class="muted" style="font-size:13px;margin-top:6px">Delivering to: ' + esc(o.address) + "</p></div>";
+  }).join("");
+}
+render(); setInterval(render, 2000); window.addEventListener("storage", render);
+</script></body></html>

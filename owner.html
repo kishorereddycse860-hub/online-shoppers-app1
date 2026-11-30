@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Dashboard - ShopSense</title><link rel="stylesheet" href="css/style.css"></head>
+<body data-page="owner" data-role="owner">
+<div id="site-header"></div>
+<div class="container section">
+  <h1 class="section-title">Owner Dashboard</h1>
+  <div class="stat-grid" id="stats"></div>
+  <div class="tabs"><button class="tab active" data-tab="orders">Orders</button><button class="tab" data-tab="visitors">Live Visitors</button>
+    <button class="btn btn-outline btn-sm" id="resetBtn" style="margin-left:auto">Reset demo data</button></div>
+  <div id="ordersTab"></div><div id="visitorsTab" hidden></div>
+  <p class="muted" style="font-size:13px;margin-top:10px">Live predictions use the visitor's real browsing in the store. Bounce rate, exit rate and page value are estimated, so the result is an estimate.</p>
+</div>
+<div id="site-footer"></div>
+<script src="js/products-data.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/layout.js"></script>
+<script>
+let M = null, sigO = "", sigV = "";
+fetch("model/model.json").then(r => r.json()).then(m => { M = m; sigV = ""; render(); }).catch(() => {});
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const mmss = s => Math.floor(s / 60) + "m " + String(Math.round(s % 60)).padStart(2, "0") + "s";
+
+function renderStats() {
+  const o = getOrders(), v = Object.values(getVisitors());
+  const items = [[o.length, "Total orders"], [o.filter(x => x.status === "Pending").length, "Waiting to accept"], [o.filter(x => x.status !== "Pending" && x.status !== "Rejected").length, "Accepted / in progress"], [v.filter(isOnline).length, "Visitors online now"]];
+  document.getElementById("stats").innerHTML = items.map(i => '<div class="stat"><b>' + i[0] + "</b>" + i[1] + "</div>").join("");
+}
+function renderOrders() {
+  const orders = getOrders().slice().reverse(), sig = JSON.stringify(orders);
+  if (sig === sigO) return; sigO = sig;
+  document.getElementById("ordersTab").innerHTML = orders.length ? orders.map(o => {
+    let act = "";
+    if (o.status === "Pending") act = '<label>Expected delivery date: <input type="date" id="d-' + esc(o.id) + '" min="' + addDays(0) + '" value="' + addDays(5) + '"></label><button class="btn btn-primary btn-sm" data-accept="' + esc(o.id) + '">Accept Order</button><button class="btn btn-outline btn-sm" data-reject="' + esc(o.id) + '">Reject</button>';
+    else if (o.status !== "Rejected") act = '<label>Update status: <select data-status="' + esc(o.id) + '">' + STEPS.slice(1).map(s => "<option" + (s === o.status ? " selected" : "") + ">" + s + "</option>").join("") + "</select></label><span class=\"muted\">Expected delivery: " + fmtDate(o.expected) + "</span>";
+    return '<div class="card order-card"><div class="order-head"><div><b>Order ' + esc(o.id) + '</b> <span class="muted">' + fmtDate(o.placed) + '</span></div><span class="badge b-' + o.status.replace(/\s/g, "") + '">' + o.status + "</span></div>" +
+      '<div class="info-grid" style="font-size:14px"><div><b>Customer (login):</b> ' + esc(o.customer) + "<br><b>Receiver:</b> " + esc(o.name) + "<br><b>Mobile:</b> " + esc(o.phone) + "<br><b>Address:</b> " + esc(o.address) + "</div>" +
+      "<div>" + o.items.map(i => esc(i.emoji) + " " + esc(i.name) + " x " + i.qty + " - " + formatINR(i.price * i.qty)).join("<br>") + "<br><b>Payment:</b> " + esc(o.payment) + "<br><b>Total: " + formatINR(o.total) + "</b></div></div>" +
+      (act ? '<div class="order-actions">' + act + "</div>" : "") + "</div>";
+  }).join("") : '<div class="card empty-msg">No orders yet. Orders placed by customers will appear here.</div>';
+}
+function renderVisitors() {
+  const vs = Object.values(getVisitors()).sort((a, b) => isOnline(b) - isOnline(a) || b.last - a.last);
+  const orders = getOrders(), box = document.getElementById("visitorsTab");
+  if (!vs.length) { box.innerHTML = '<div class="card empty-msg">No customers have entered the website yet.</div>'; return; }
+  box.innerHTML = '<div class="tbl-wrap"><table class="tbl"><tr><th>Customer</th><th>Status</th><th>Visits</th><th>Pages (product / cart / other)</th><th>Time on site</th><th>Cart value</th><th>Orders</th><th>Prediction</th><th></th></tr>' + vs.map(r => {
+    let pred = '<span class="muted">model.json not loaded</span>';
+    if (M) { const p = calcProb(M, visitorValues(r)), buy = p >= M.threshold; pred = '<b style="color:' + (buy ? "#0b6b34" : "#a52a2a") + '">' + (buy ? "Will buy" : "Will not buy") + "</b> " + (p * 100).toFixed(0) + '%<span class="mini-bar"><div style="width:' + (p * 100).toFixed(0) + '%"></div></span>'; }
+    const n = orders.filter(o => vkey(o.customer) === vkey(r.name)).length;
+    return "<tr><td><b>" + esc(r.name) + '</b></td><td><span class="dot ' + (isOnline(r) ? "on" : "off") + '"></span>' + (isOnline(r) ? "Online" : "Left") + "</td><td>" + r.visits + "</td><td>" + r.pages.product + " / " + r.pages.admin + " / " + r.pages.info + "</td><td>" + mmss(r.dur.product + r.dur.admin + r.dur.info) + "</td><td>" + formatINR(r.cartValue || 0) + "</td><td>" + n + "</td><td>" + pred + '</td><td><button class="btn btn-outline btn-sm" data-pred="' + esc(vkey(r.name)) + '">Open in Predictor</button></td></tr>';
+  }).join("") + "</table></div>";
+}
+function render() { renderStats(); renderOrders(); if (!document.getElementById("visitorsTab").hidden) renderVisitors(); }
+function setOrder(id, fn) { const o = getOrders(), x = o.find(i => i.id === id); if (x) { fn(x); saveOrders(o); } render(); }
+
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
+  document.getElementById("ordersTab").hidden = t.dataset.tab !== "orders"; document.getElementById("visitorsTab").hidden = t.dataset.tab !== "visitors"; render();
+});
+document.addEventListener("click", e => {
+  const b = e.target;
+  if (b.dataset.accept) { const d = document.getElementById("d-" + b.dataset.accept).value; if (!d) { showToast("Choose the expected delivery date"); return; } setOrder(b.dataset.accept, o => { o.status = "Accepted"; o.expected = d; }); showToast("Order accepted"); }
+  else if (b.dataset.reject) setOrder(b.dataset.reject, o => { o.status = "Rejected"; });
+  else if (b.dataset.pred) { const r = getVisitors()[b.dataset.pred]; sessionStorage.setItem("predictFor", JSON.stringify({ name: r.name, values: visitorValues(r) })); location.href = "predictor.html"; }
+  else if (b.id === "resetBtn" && confirm("Delete all orders, visitors and customer carts?")) { Object.keys(localStorage).filter(k => k === OKEY || k === VKEY || k.startsWith("shopCart_")).forEach(k => localStorage.removeItem(k)); sigO = ""; render(); }
+});
+document.addEventListener("change", e => { if (e.target.dataset.status) setOrder(e.target.dataset.status, o => { o.status = e.target.value; }); });
+render(); setInterval(() => { renderStats(); renderOrders(); if (!document.getElementById("visitorsTab").hidden) renderVisitors(); }, 2000);
+window.addEventListener("storage", render);
+</script></body></html>

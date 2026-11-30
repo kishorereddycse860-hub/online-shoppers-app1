@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purchase Predictor - ShopSense</title><link rel="stylesheet" href="css/style.css"></head>
+<body data-page="predictor" data-role="owner">
+<div id="site-header"></div>
+<div class="container section">
+  <h1 class="section-title">Customer Purchase Predictor</h1>
+  <p class="muted" style="margin-bottom:14px">Choose a customer (or change the values) and the model tells you whether this customer is going to buy.</p>
+  <div class="two-col">
+    <div class="card">
+      <div class="form-group"><label for="presetSel">Select a customer</label><select id="presetSel"></select></div>
+      <div class="form-grid" id="predForm"></div>
+      <button class="btn btn-primary btn-block" id="predictBtn">Predict</button>
+    </div>
+    <div><div id="result"><div class="card muted">Loading model...</div></div></div>
+  </div>
+  <h2 class="section-title" style="margin-top:28px">Model Performance</h2>
+  <div class="card" id="metrics" style="text-align:center"></div>
+  <p class="muted" style="margin-top:10px;font-size:13px">Model: Logistic Regression with feature scaling and balanced class weights, trained on the UCI Online Shoppers Purchasing Intention dataset. The prediction is calculated in your browser.</p>
+</div>
+<div id="site-footer"></div>
+<script src="js/products-data.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/layout.js"></script><script src="js/predictor.js"></script>
+</body></html>

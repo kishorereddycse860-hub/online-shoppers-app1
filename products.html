@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Products - ShopSense</title><link rel="stylesheet" href="css/style.css"></head>
+<body data-page="products">
+<div id="site-header"></div>
+<div class="container section">
+  <div class="category-bar" id="catBar"></div>
+  <div class="shop-layout">
+    <aside class="filters">
+      <h3>Filters</h3>
+      <div class="filter-group"><strong>Price (₹)</strong><div class="price-row" style="margin-top:6px"><input type="number" id="minPrice" placeholder="Min" min="0"><input type="number" id="maxPrice" placeholder="Max" min="0"></div></div>
+      <div class="filter-group"><strong>Brand</strong><div id="brandList" style="max-height:180px;overflow:auto"></div></div>
+      <div class="filter-group"><strong>Customer rating</strong>
+        <select id="ratingSel" style="margin-top:6px"><option value="0">All ratings</option><option value="4.5">4.5 and above</option><option value="4">4.0 and above</option><option value="3">3.0 and above</option></select></div>
+      <button class="btn btn-outline btn-block btn-sm" id="clearBtn">Clear filters</button>
+    </aside>
+    <section>
+      <div class="toolbar"><div id="resultInfo" class="muted"></div>
+        <select id="sortSel"><option value="rel">Sort: Relevance</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="rating">Customer Rating</option><option value="discount">Biggest Discount</option></select></div>
+      <div class="card-grid" id="grid"></div>
+    </section>
+  </div>
+</div>
+<div id="site-footer"></div>
+<script src="js/products-data.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/layout.js"></script><script src="js/search-filter.js"></script>
+</body></html>

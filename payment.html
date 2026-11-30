@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Checkout - ShopSense</title><link rel="stylesheet" href="css/style.css"></head>
+<body data-page="cart">
+<div id="site-header"></div>
+<div class="container section" id="payBox"></div>
+<div id="site-footer"></div>
+<script src="js/products-data.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/layout.js"></script>
+<script>
+const mode = new URLSearchParams(location.search).get("mode");
+let items = [];
+if (mode === "buy") {
+  try { const b = JSON.parse(sessionStorage.getItem("buyNow")); const p = getProduct(b.id); if (p) items = [{ p: p, qty: b.qty }]; } catch (e) {}
+} else { items = cartItems(); }
+const box = document.getElementById("payBox");
+
+if (!items.length) {
+  box.innerHTML = '<div class="card empty-msg">Nothing to pay for.<br><br><a class="btn btn-primary" href="products.html">Go to Products</a></div>';
+} else {
+  const sub = subtotalOf(items), fee = deliveryFee(sub), total = sub + fee;
+  box.innerHTML = '<h1 class="section-title">Checkout</h1><div class="two-col"><div>' +
+    '<div class="card"><h3>1. Delivery Address</h3><div class="form-grid" style="margin-top:10px">' +
+    '<div class="form-group"><label>Full name</label><input id="name" autocomplete="name"></div>' +
+    '<div class="form-group"><label>Mobile number</label><input id="phone" inputmode="numeric" maxlength="10" autocomplete="tel"></div>' +
+    '<div class="form-group full"><label>Address (house no, street, area)</label><textarea id="addr" rows="2" autocomplete="street-address"></textarea></div>' +
+    '<div class="form-group"><label>City</label><input id="city"></div><div class="form-group"><label>State</label><input id="state"></div>' +
+    '<div class="form-group"><label>Pincode</label><input id="pin" inputmode="numeric" maxlength="6"></div></div></div>' +
+    '<div class="card" style="margin-top:16px"><h3>2. Payment Method</h3><div style="margin-top:10px">' +
+    '<label class="pay-option selected"><input type="radio" name="pay" value="Cash on Delivery" checked> <span><b>Cash on Delivery</b><br><span class="muted">Pay when your order arrives</span></span></label>' +
+    '<label class="pay-option"><input type="radio" name="pay" value="UPI"> <span><b>UPI</b><br><span class="muted">Google Pay, PhonePe, Paytm and more</span></span></label>' +
+    '<div class="pay-extra form-group" id="upiBox" hidden><label>UPI ID</label><input id="upi" placeholder="name@bank"></div>' +
+    '<label class="pay-option"><input type="radio" name="pay" value="Card"> <span><b>Credit / Debit Card</b><br><span class="muted">Demo only. Do not enter real card details.</span></span></label>' +
+    '<div class="pay-extra form-grid" id="cardBox" hidden><div class="form-group full"><label>Card number</label><input id="cno" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456"></div>' +
+    '<div class="form-group"><label>Expiry (MM/YY)</label><input id="cexp" maxlength="5" placeholder="MM/YY"></div><div class="form-group"><label>CVV</label><input id="ccvv" inputmode="numeric" maxlength="3" type="password"></div></div>' +
+    '</div></div></div>' +
+    '<div class="card"><h3>Order Summary</h3>' + items.map(x => '<div class="summary-row"><span>' + x.p.name + ' x ' + x.qty + '</span><span>' + formatINR(x.p.price * x.qty) + '</span></div>').join("") +
+    '<div class="summary-row"><span>Delivery</span><span>' + (fee ? formatINR(fee) : "FREE") + '</span></div>' +
+    '<div class="summary-row summary-total"><span>Total</span><span>' + formatINR(total) + '</span></div>' +
+    '<button class="btn btn-primary btn-block" style="margin-top:14px" id="placeBtn">Place Order</button>' +
+    '<p class="muted" style="font-size:12px;margin-top:8px">This is a demo store. No real payment is taken.</p></div></div>';
+
+  const methods = document.querySelectorAll('input[name="pay"]');
+  function syncPay() {
+    const v = document.querySelector('input[name="pay"]:checked').value;
+    document.getElementById("upiBox").hidden = v !== "UPI";
+    document.getElementById("cardBox").hidden = v !== "Card";
+    document.querySelectorAll(".pay-option").forEach(o => o.classList.toggle("selected", o.querySelector("input").checked));
+  }
+  methods.forEach(m => m.addEventListener("change", syncPay));
+
+  document.getElementById("placeBtn").onclick = () => {
+    const val = id => document.getElementById(id).value.trim();
+    const method = document.querySelector('input[name="pay"]:checked').value;
+    let err = "";
+    if (val("name").length < 3) err = "Enter your full name";
+    else if (!/^[6-9]\d{9}$/.test(val("phone"))) err = "Enter a valid 10 digit mobile number";
+    else if (val("addr").length < 8) err = "Enter your full address";
+    else if (!val("city") || !val("state")) err = "Enter city and state";
+    else if (!/^\d{6}$/.test(val("pin"))) err = "Enter a valid 6 digit pincode";
+    else if (method === "UPI" && !/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(val("upi"))) err = "Enter a valid UPI ID like name@bank";
+    else if (method === "Card") {
+      if (!/^\d{16}$/.test(val("cno").replace(/\s/g, ""))) err = "Enter a 16 digit card number";
+      else if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(val("cexp"))) err = "Enter expiry as MM/YY";
+      else if (!/^\d{3}$/.test(val("ccvv"))) err = "Enter a 3 digit CVV";
+    }
+    if (err) { showToast(err); return; }
+    const orderId = "ORD" + Date.now().toString().slice(-8);
+    const addrText = val("name") + ", " + val("addr") + ", " + val("city") + ", " + val("state") + " - " + val("pin");
+    const sess = getSession(), allOrders = getOrders();
+    allOrders.push({ id: orderId, customer: sess.name, name: val("name"), phone: val("phone"), address: addrText, payment: method, total: total, status: "Pending", expected: null, placed: Date.now(), items: items.map(x => ({ id: x.p.id, name: x.p.name, qty: x.qty, price: x.p.price, emoji: x.p.emoji })) });
+    saveOrders(allOrders); touchVisitor();
+    if (mode === "cart") clearCart();
+    try { sessionStorage.removeItem("buyNow"); } catch (e) {}
+    box.innerHTML = '<div class="card success"><div style="font-size:60px">✅</div><h1>Order Placed!</h1>' +
+      '<p class="muted" style="margin:8px 0">Order ID: <b id="oid"></b></p><p>Total: <b>' + formatINR(total) + '</b> &middot; Payment: <b>' + method + '</b></p>' +
+      '<p class="muted" style="margin:8px 0">Delivering to <span id="oaddr"></span></p>' +
+      '<p style="margin-top:16px"><a class="btn btn-primary" href="my-orders.html">Track My Order</a> <a class="btn btn-outline" href="products.html">Continue Shopping</a></p></div>';
+    document.getElementById("oid").textContent = orderId;
+    document.getElementById("oaddr").textContent = addrText;
+  };
+}
+</script></body></html>
