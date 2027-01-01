@@ -1,4 +1,4 @@
-import { connectCloud } from './cloud.js';
+import { connectCloud } from './cloud.js?v=presence-20270101';
 const loading = document.getElementById('shop-loading');
 const login = document.body.dataset.page === 'login';
 const route = s => s.role === 'owner' ? 'owner.html' : 'index.html';

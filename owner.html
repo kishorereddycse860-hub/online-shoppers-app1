@@ -12,7 +12,7 @@
   <p class="muted" style="font-size:13px;margin-top:10px">The online count shows signed-in customers with a recent heartbeat (up to two minutes). Detailed browsing and predictions appear only for customers who opt in. Bounce rate, exit rate and page value are estimated, so the result is an estimate.</p>
 </div>
 <div id="site-footer"></div>
-<script type="application/x-shopsense" data-src="js/products-data.js"></script><script type="application/x-shopsense" data-src="js/cart.js"></script><script type="application/x-shopsense" data-src="js/store.js"></script><script type="application/x-shopsense" data-src="js/layout.js"></script>
+<script type="application/x-shopsense" data-src="js/products-data.js?v=presence-20270101"></script><script type="application/x-shopsense" data-src="js/cart.js?v=presence-20270101"></script><script type="application/x-shopsense" data-src="js/store.js?v=presence-20270101"></script><script type="application/x-shopsense" data-src="js/layout.js?v=presence-20270101"></script>
 <script type="application/x-shopsense">
 let M = null, sigO = "", sigV = "";
 fetch("model/model.json").then(r => r.json()).then(m => { M = m; sigV = ""; render(); }).catch(() => {});
@@ -73,4 +73,4 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => { if (e.target.dataset.status) setOrder(e.target.dataset.status, {status:e.target.value}); });
 render(); setInterval(() => { renderStats(); renderOrders(); if (!document.getElementById("visitorsTab").hidden) renderVisitors(); }, 2000);
 window.addEventListener("shopdata", render);
-</script><script type="module" src="js/bootstrap.js"></script></body></html>
+</script><script type="module" src="js/bootstrap.js?v=presence-20270101"></script></body></html>

@@ -52,7 +52,7 @@
 </div></section>
 
 <div id="site-footer"></div>
-<script type="application/x-shopsense" data-src="js/products-data.js"></script><script type="application/x-shopsense" data-src="js/cart.js"></script><script type="application/x-shopsense" data-src="js/store.js"></script><script type="application/x-shopsense" data-src="js/layout.js"></script>
+<script type="application/x-shopsense" data-src="js/products-data.js?v=presence-20270101"></script><script type="application/x-shopsense" data-src="js/cart.js?v=presence-20270101"></script><script type="application/x-shopsense" data-src="js/store.js?v=presence-20270101"></script><script type="application/x-shopsense" data-src="js/layout.js?v=presence-20270101"></script>
 <script type="application/x-shopsense">
 document.getElementById("homeCats").innerHTML = CATEGORIES.map(c => '<a class="chip" href="products.html?cat=' + encodeURIComponent(c) + '">' + c + '</a>').join("");
 document.getElementById("featured").innerHTML = PRODUCTS.slice().sort((a, b) => b.rating - a.rating || b.reviews - a.reviews).slice(0, 8).map(productCardHTML).join("");
@@ -65,4 +65,4 @@ function renderHomeCart() {
 renderHomeCart();
 document.addEventListener("click", e => { if (e.target.closest("[data-add]")) renderHomeCart(); });
 </script>
-<script type="module" src="js/bootstrap.js"></script></body></html>
+<script type="module" src="js/bootstrap.js?v=presence-20270101"></script></body></html>
