@@ -44,13 +44,17 @@ try {
     if (session.role !== needs) location.replace(route(session));
     else {
       window.ShopCloud = cloud; window.ShopSession = Object.freeze(session);
-      window.ShopData = { orders: [], visitors: {}, ordersReady: false, error: '' };
+      window.ShopData = { orders: [], visitors: {}, presence: {}, ordersReady: false, presenceReady: false, presenceError: '', error: '' };
       const changed = () => window.dispatchEvent(new Event('shopdata'));
       const err = e => { window.ShopData.error = e.message || 'Cannot load cloud data.'; changed(); };
       if (needs === 'owner' || document.body.dataset.page === 'orders') {
         cloud.watchOrders(needs, data => { window.ShopData.orders = data; window.ShopData.ordersReady = true; changed(); }, err);
       }
-      if (needs === 'owner') cloud.watchVisitors(data => { window.ShopData.visitors = data; changed(); }, err);
+      if (needs === 'owner') {
+        cloud.watchPresence(data => { window.ShopData.presence = data; window.ShopData.presenceReady = true; window.ShopData.presenceError = ''; changed(); },
+          e => { window.ShopData.presenceError = e.message || 'Unable to connect to live visitors.'; changed(); });
+        cloud.watchVisitors(data => { window.ShopData.visitors = data; changed(); }, e => console.warn('Analytics unavailable', e));
+      }
       cloud.watchAuth(user => { if (!user || user.uid !== session.uid) location.replace('login.html'); });
       await loadScripts();
       show();

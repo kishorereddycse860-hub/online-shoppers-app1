@@ -22,7 +22,7 @@ function buildLayout() {
   const nav = owner
     ? '<a href="owner.html" class="' + act("owner") + '">Dashboard</a><a href="predictor.html" class="' + act("predictor") + '">Predictor</a><span class="muted" style="color:#b8c0d8">Owner</span><a href="#" data-logout>Logout</a>'
     : '<a href="index.html" class="' + act("home") + '">Home</a><a href="products.html" class="' + act("products") + '">Products</a><a href="my-orders.html" class="' + act("orders") + '">My Orders</a>' +
-      '<a class="cart-link" href="cart.html">🛒 Cart <span class="cart-badge">0</span></a><span style="color:#b8c0d8">Hi, ' + esc(sess.name) + '</span><a href="#" data-logout>Logout</a>';
+      '<a class="cart-link" href="cart.html">🛒 Cart <span class="cart-badge">0</span></a><span style="color:#b8c0d8">Hi, ' + esc(sess.name) + '</span><a href="#" data-analytics>Share activity: ' + (sharesActivity() ? 'On' : 'Off') + '</a><a href="#" data-logout>Logout</a>';
   if (h) {
     h.innerHTML = '<header class="site-header"><div class="header-inner"><a class="logo" href="' + (owner ? "owner.html" : "index.html") + '">Shop<span>Sense</span></a>' +
       (owner ? '<div style="flex:1"></div>' : '<form class="search-form" action="products.html" method="get"><input type="search" name="q" id="searchBox" placeholder="Search for products, brands and categories" aria-label="Search"><button type="submit">Search</button></form>') +
@@ -45,6 +45,16 @@ function buildLayout() {
 
 document.addEventListener("click", function (e) {
   if (e.target.closest("[data-logout]")) { e.preventDefault(); doLogout(); }
+  const toggle = e.target.closest("[data-analytics]");
+  if (toggle) {
+    e.preventDefault();
+    const enabled = !sharesActivity();
+    if (enabled && !confirm("Share your page activity, time on site and cart value with the owner for this ML demo?")) return;
+    sessionStorage.setItem("shopAnalyticsConsent", enabled ? "yes" : "no");
+    toggle.textContent = "Share activity: " + (enabled ? "On" : "Off");
+    pulsePresence();
+    if (enabled) touchVisitor();
+  }
 });
 document.addEventListener("click", function (e) {
   const b = e.target.closest("[data-add]");

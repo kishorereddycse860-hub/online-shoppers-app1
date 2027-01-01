@@ -4,10 +4,23 @@ function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<"
 function getSession() { return window.ShopSession || null; }
 function getOrders() { return window.ShopData.orders; }
 function getVisitors() { return window.ShopData.visitors; }
+function getPresence() { return window.ShopData.presence; }
+const isPresent = r => !!r && r.last > 0 && Date.now() - r.last < 120000;
+function activeVisitors() { return Object.values(getPresence()).filter(isPresent); }
+function sharesActivity() { return sessionStorage.getItem('shopAnalyticsConsent') === 'yes'; }
+async function pulsePresence() {
+  if (getSession()?.role !== 'customer') return;
+  try { await window.ShopCloud.recordPresence(sharesActivity()); }
+  catch (e) { console.warn('Could not update online status', e); }
+}
 function fmtDate(d) { return d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Not set"; }
 function guard() { return getSession()?.role === (document.body.dataset.role || "customer"); }
 async function doLogout() {
-  try { await window.ShopCloud.logout(); sessionStorage.removeItem("shopAnalyticsConsent"); location.replace("login.html"); }
+  try {
+    if (getSession()?.role === 'customer') {
+      await Promise.race([window.ShopCloud.clearPresence().catch(() => {}), new Promise(resolve => setTimeout(resolve, 1200))]);
+    }
+    await window.ShopCloud.logout(); sessionStorage.removeItem("shopAnalyticsConsent"); location.replace("login.html"); }
   catch (e) { showToast("Sign-out failed. Please retry."); }
 }
 async function touchVisitor(cat, seconds) {
@@ -24,8 +37,13 @@ function trackVisit() {
   const s = getSession(); if (!s || s.role !== "customer") return;
   const page = location.pathname.split("/").pop() || "index.html";
   const cat = /^product/.test(page) ? "product" : /cart|payment/.test(page) ? "admin" : "info";
+  pulsePresence();
   touchVisitor(cat, 0);
-  setInterval(() => { if (document.visibilityState === "visible") touchVisitor(cat, 30); }, 30000);
+  setInterval(() => {
+    pulsePresence();
+    if (document.visibilityState === "visible") touchVisitor(cat, 30);
+  }, 30000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pulsePresence(); });
 }
 const isOnline = r => !r.left && Date.now() - r.last < 70000;
 
