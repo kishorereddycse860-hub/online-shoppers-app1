@@ -97,7 +97,7 @@ function init(model) {
   buildForm();
   const sel = document.getElementById("presetSel");
   sel.innerHTML = M.presets.map((p, i) => '<option value="' + i + '">' + p.name + '</option>').join("");
-  sel.addEventListener("change", () => { fillFromPreset(M.presets[sel.value].values); showResult(); });
+  sel.addEventListener("change", () => { if (sel.value !== "live" && M.presets[sel.value]) { fillFromPreset(M.presets[sel.value].values); showResult(); } });
   document.getElementById("predictBtn").addEventListener("click", showResult);
   fillFromPreset(M.presets[0].values);
   try {

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Product - ShopSense</title><link rel="stylesheet" href="css/style.css"></head>
-<body data-page="products">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Product - ShopSense</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/cloud.css"></head>
+<body data-page="products" data-shop-loading><div id="shop-loading" role="status">Connecting to ShopSense…</div>
 <div id="site-header"></div>
 <div class="container section" id="detailBox"></div>
 <div id="site-footer"></div>
-<script src="js/products-data.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/layout.js"></script>
-<script>
+<script type="application/x-shopsense" data-src="js/products-data.js"></script><script type="application/x-shopsense" data-src="js/cart.js"></script><script type="application/x-shopsense" data-src="js/store.js"></script><script type="application/x-shopsense" data-src="js/layout.js"></script>
+<script type="application/x-shopsense">
 const p = getProduct(new URLSearchParams(location.search).get("id"));
 const box = document.getElementById("detailBox");
 if (!p) {
@@ -31,4 +31,4 @@ if (!p) {
   document.getElementById("addBtn").onclick = () => { addToCart(p.id, qty); showToast("Added " + qty + " to cart"); };
   document.getElementById("buyBtn").onclick = () => buyNow(p.id, qty);
 }
-</script></body></html>
+</script><script type="module" src="js/bootstrap.js"></script></body></html>

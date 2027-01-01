@@ -1,5 +1,5 @@
 // cart.js : cart logic (saved in the browser with localStorage)
-const CART_KEY = "shopCart_" + (function () { try { return (JSON.parse(sessionStorage.getItem("shopSession")).name || "guest").trim().toLowerCase(); } catch (e) { return "guest"; } })();
+const CART_KEY = "shopCart_v2_" + window.ShopSession.uid;
 
 function getCart() {
   try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; }
