@@ -1,0 +1,2 @@
+body[data-shop-loading] { visibility: hidden; }
+#shop-loading { visibility:visible; position:fixed; inset:0; display:grid; place-content:center; gap:1rem; text-align:center; padding:2rem; background:#f7f8fa; color:#131a2a; z-index:10000; }

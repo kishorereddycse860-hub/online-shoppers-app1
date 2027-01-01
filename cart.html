@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Your Cart - ShopSense</title><link rel="stylesheet" href="css/style.css"></head>
-<body data-page="cart">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Your Cart - ShopSense</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/cloud.css"></head>
+<body data-page="cart" data-shop-loading><div id="shop-loading" role="status">Connecting to ShopSense…</div>
 <div id="site-header"></div>
 <div class="container section"><h1 class="section-title">Your Cart</h1><div id="cartBox"></div></div>
 <div id="site-footer"></div>
-<script src="js/products-data.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/layout.js"></script>
-<script>
+<script type="application/x-shopsense" data-src="js/products-data.js"></script><script type="application/x-shopsense" data-src="js/cart.js"></script><script type="application/x-shopsense" data-src="js/store.js"></script><script type="application/x-shopsense" data-src="js/layout.js"></script>
+<script type="application/x-shopsense">
 function renderCart() {
   const items = cartItems(), box = document.getElementById("cartBox");
   if (!items.length) { box.innerHTML = '<div class="card empty-msg">Your cart is empty.<br><br><a class="btn btn-primary" href="products.html">Continue Shopping</a></div>'; return; }
@@ -35,4 +35,4 @@ document.getElementById("cartBox").addEventListener("click", e => {
   renderCart();
 });
 renderCart();
-</script></body></html>
+</script><script type="module" src="js/bootstrap.js"></script></body></html>

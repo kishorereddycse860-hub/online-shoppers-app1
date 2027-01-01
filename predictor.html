@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Purchase Predictor - ShopSense</title><link rel="stylesheet" href="css/style.css"></head>
-<body data-page="predictor" data-role="owner">
+<title>Purchase Predictor - ShopSense</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/cloud.css"></head>
+<body data-page="predictor" data-role="owner" data-shop-loading><div id="shop-loading" role="status">Connecting to ShopSense…</div>
 <div id="site-header"></div>
 <div class="container section">
   <h1 class="section-title">Customer Purchase Predictor</h1>
@@ -19,5 +19,5 @@
   <p class="muted" style="margin-top:10px;font-size:13px">Model: Logistic Regression with feature scaling and balanced class weights, trained on the UCI Online Shoppers Purchasing Intention dataset. The prediction is calculated in your browser.</p>
 </div>
 <div id="site-footer"></div>
-<script src="js/products-data.js"></script><script src="js/cart.js"></script><script src="js/store.js"></script><script src="js/layout.js"></script><script src="js/predictor.js"></script>
-</body></html>
+<script type="application/x-shopsense" data-src="js/products-data.js"></script><script type="application/x-shopsense" data-src="js/cart.js"></script><script type="application/x-shopsense" data-src="js/store.js"></script><script type="application/x-shopsense" data-src="js/layout.js"></script><script type="application/x-shopsense" data-src="js/predictor.js"></script>
+<script type="module" src="js/bootstrap.js"></script></body></html>
