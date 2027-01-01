@@ -1,4 +1,4 @@
-import { firebaseConfig } from './firebase-config.js';
+import { firebaseConfig } from './firebase-config.js?v=presence-20270101';
 
 const base = 'https://www.gstatic.com/firebasejs/13.5.1/';
 export async function connectCloud() {
