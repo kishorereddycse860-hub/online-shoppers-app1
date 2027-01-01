@@ -84,6 +84,15 @@ service cloud.firestore {
       allow update: if owner() && validStatusUpdate();
       allow delete: if false;
     }
+    // Presence stores only the authenticated user ID, timestamp and sharing preference.
+    match /presence/{uid} {
+      allow read: if owner();
+      allow create, update: if signedIn() && !owner() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['last','sharing'])
+        && request.resource.data.last == request.time
+        && request.resource.data.sharing is bool;
+      allow delete: if signedIn() && !owner() && request.auth.uid == uid;
+    }
     match /visitors/{uid} {
       allow read: if owner();
       allow create, update: if signedIn() && !owner() && uid == request.auth.uid && validVisitor();

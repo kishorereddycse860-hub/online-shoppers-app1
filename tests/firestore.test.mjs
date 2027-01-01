@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, setDoc, updateDoc, getDoc, collection, query, where, getDocs, serverTimestamp, onSnapshot } from 'firebase/firestore';
+import { doc, setDoc, updateDoc, getDoc, collection, query, where, getDocs, serverTimestamp, onSnapshot, deleteDoc } from 'firebase/firestore';
 const env = await initializeTestEnvironment({projectId:'demo-shopsense', firestore:{rules:readFileSync('firestore.rules','utf8')}});
 try {
   const claims = {email:'customer@example.com',email_verified:true, firebase:{sign_in_provider:'google.com'}};
@@ -30,5 +30,25 @@ try {
   await assertSucceeds(updateDoc(path(o),{status:'Accepted',expected:'2027-01-10'}));
   await updated;
   await assertSucceeds(getDoc(path(c)));
+  const presencePath = db => doc(db,'presence','customer-A');
+  const signal = new Promise((resolve,reject) => {
+    const timeout = setTimeout(() => { stopPresence(); reject(new Error('No presence update')); },8000);
+    const stopPresence = onSnapshot(collection(o,'presence'), s => {
+      if (s.docs.some(d => d.id === 'customer-A' && d.data().sharing === false)) {
+        clearTimeout(timeout); stopPresence(); resolve();
+      }
+    }, reject);
+  });
+  await assertFails(setDoc(presencePath(b), {last:serverTimestamp(),sharing:false}));
+  await assertFails(setDoc(presencePath(guest), {last:serverTimestamp(),sharing:false}));
+  await assertSucceeds(setDoc(presencePath(c), {last:serverTimestamp(),sharing:false}));
+  await signal;
+  await assertFails(getDoc(presencePath(b)));
+  await assertFails(getDocs(collection(c,'presence')));
+  await assertFails(setDoc(presencePath(c), {last:serverTimestamp(),sharing:false,name:'Private name'}));
+  await assertSucceeds(setDoc(presencePath(c), {last:serverTimestamp(),sharing:true}));
+  await assertFails(deleteDoc(presencePath(b)));
+  await assertSucceeds(deleteDoc(presencePath(c)));
+  console.log('PASS: presence visible to owner with analytics disabled, private for customers, no extra fields, own logout cleanup.');
   console.log('PASS: shared order, owner update, customer realtime subscription, admin escalation blocked, unrelated customer blocked.');
 } finally { await env.cleanup(); }

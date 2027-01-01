@@ -48,6 +48,23 @@ export async function connectCloud() {
         success(snap.docs.map(d => { const x = d.data(); return { ...x, id: d.id, placed: x.placed?.toMillis() || 0 }; }).sort((x,y) => x.placed - y.placed));
       }, error);
     },
+    watchPresence(success, error) {
+      return f.onSnapshot(f.collection(db, 'presence'), { includeMetadataChanges: true }, snap => {
+        if (snap.metadata.fromCache) return;
+        success(Object.fromEntries(snap.docs.map(d => {
+          const x = d.data();
+          return [d.id, { uid: d.id, last: x.last?.toMillis() || 0, sharing: x.sharing === true }];
+        })));
+      }, error);
+    },
+    async recordPresence(sharing) {
+      if (!uid()) return;
+      await f.setDoc(f.doc(db, 'presence', uid()), { last: f.serverTimestamp(), sharing: sharing === true });
+    },
+    async clearPresence() {
+      if (!uid()) return;
+      await f.deleteDoc(f.doc(db, 'presence', uid()));
+    },
     watchVisitors(success, error) {
       return f.onSnapshot(f.collection(db, 'visitors'), snap => {
         if (snap.metadata.fromCache) return;

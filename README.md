@@ -8,7 +8,7 @@ Academic demo online store with the original Logistic Regression model running i
 - Firestore orders use the authenticated UID; the customer sees only their own orders and an authorized owner sees all.
 - Realtime subscriptions synchronize new orders and status changes across devices.
 - Owner privileges are limited to the verified owner Google account or an administrator-created document in `admins/{Firebase UID}`; clients cannot grant themselves owner access.
-- Visitor analytics for the existing ML predictor is optional and limited to opted-in signed-in account activity.
+- Signed-in customers send a minimal online heartbeat (UID, latest timestamp, sharing preference). The owner sees an active count for recent heartbeats, including customers who do not share browsing activity. Detailed ML analytics remain optional; non-consenting visitors are unnamed and their browsing/cart details are not displayed.
 - Cart stays device-local, separated by Firebase UID. Old localStorage orders are not silently migrated.
 - No real payment or fulfillment. The demo asks for fictional delivery info and no payment credentials; pricing is a simulated client catalog, not production commerce.
 
