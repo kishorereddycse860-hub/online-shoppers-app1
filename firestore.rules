@@ -6,7 +6,8 @@ service cloud.firestore {
         && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
     function owner() {
-      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      return signedIn() && (request.auth.token.email == 'kishorereddycse860@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
     }
     function boundedString(value, length) {
       return value is string && value.size() > 0 && value.size() <= length;

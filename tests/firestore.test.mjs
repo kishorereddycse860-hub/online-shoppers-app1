@@ -3,12 +3,12 @@ import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebas
 import { doc, setDoc, updateDoc, getDoc, collection, query, where, getDocs, serverTimestamp, onSnapshot } from 'firebase/firestore';
 const env = await initializeTestEnvironment({projectId:'demo-shopsense', firestore:{rules:readFileSync('firestore.rules','utf8')}});
 try {
-  const claims = {email_verified:true, firebase:{sign_in_provider:'google.com'}};
+  const claims = {email:'customer@example.com',email_verified:true, firebase:{sign_in_provider:'google.com'}};
   const c = env.authenticatedContext('customer-A',claims).firestore();
   const b = env.authenticatedContext('customer-B',claims).firestore();
-  const o = env.authenticatedContext('owner-A',claims).firestore();
+  const o = env.authenticatedContext('owner-A',{...claims,email:'kishorereddycse860@gmail.com'}).firestore();
   const guest = env.unauthenticatedContext().firestore();
-  await env.withSecurityRulesDisabled(async ctx => setDoc(doc(ctx.firestore(),'admins','owner-A'),{role:'owner'}));
+  // The verified owner Google address grants owner access without a first-login bootstrap.
   const order = {customerUid:'customer-A',customer:'Customer A',name:'Demo Person',phone:'9876543210',address:'Fictional delivery address',payment:'Cash on Delivery',total:499,status:'Pending',expected:null,placed:serverTimestamp(),items:[{id:5,name:'Demo shirt',qty:1,price:499,emoji:'👕'}]};
   const path = db => doc(db,'orders','order-A');
   await assertFails(getDoc(path(guest)));
